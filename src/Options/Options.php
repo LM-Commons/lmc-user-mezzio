@@ -61,6 +61,10 @@ class Options extends AbstractOptions
     /** @var string[]  */
     protected array $defaultRoles = ['user'];
 
+    protected bool $enableChangePassword = false;
+
+    protected bool $enableChangeEmail = false;
+
     public function setLoginRedirectRoute(string $loginRedirectRoute): self
     {
         $this->loginRedirectRoute = $loginRedirectRoute;
@@ -329,6 +333,28 @@ class Options extends AbstractOptions
     public function setDefaultRoles(array $defaultRoles): self
     {
         $this->defaultRoles = $defaultRoles;
+        return $this;
+    }
+
+    public function getEnableChangePassword(): bool
+    {
+        return $this->enableChangePassword;
+    }
+
+    public function setEnableChangePassword(bool $enableChangePassword): self
+    {
+        $this->enableChangePassword = $enableChangePassword;
+        return $this;
+    }
+
+    public function getEnableChangeEmail(): bool
+    {
+        return $this->enableChangeEmail;
+    }
+
+    public function setEnableChangeEmail(bool $enableChangeEmail): self
+    {
+        $this->enableChangeEmail = $enableChangeEmail;
         return $this;
     }
 }

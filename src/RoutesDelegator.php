@@ -30,9 +30,10 @@ class RoutesDelegator implements DelegatorFactoryInterface
         $lmcUserOptions = $container->get(Options::class);
         $application    = $callback();
         assert($application instanceof Application);
+        $basePath = $lmcUserOptions->getBasePath();
 
         $application->get(
-            sprintf('%s%s', $lmcUserOptions->getBasePath(), '/user'),
+            sprintf('%s%s', $basePath, '/user'),
             [
                 AuthenticationMiddleware::class,
                 UserHandler::class,
@@ -40,41 +41,40 @@ class RoutesDelegator implements DelegatorFactoryInterface
             'lmcuser'
         );
         $application->route(
-            sprintf('%s%s', $lmcUserOptions->getBasePath(), '/login'),
+            sprintf('%s%s', $basePath, '/login'),
             [LoginHandler::class],
             ['GET', 'POST'],
             'lmcuser.login'
         );
 
         $application->get(
-            sprintf('%s%s', $lmcUserOptions->getBasePath(), '/logout'),
+            sprintf('%s%s', $basePath, '/logout'),
             [LogoutHandler::class],
             'lmcuser.logout'
         );
 
         $application->route(
-            sprintf('%s%s', $lmcUserOptions->getBasePath(), '/register'),
+            sprintf('%s%s', $basePath, '/register'),
             [RegisterHandler::class],
             ['GET', 'POST'],
             'lmcuser.register'
         );
 
-        if ($lmcUserOptions->getEnableChangePassword())
-        {
+        if ($lmcUserOptions->getEnableChangePassword()) {
             $application->route(
-                sprintf('%s%s', $lmcUserOptions->getBasePath(), '/change-password'),
+                sprintf('%s%s', $basePath, '/change-password'),
                 [ChangePasswordHandler::class],
                 ['GET', 'POST'],
-                'lmcuser.change_password'
+                'lmcuser.change-password'
             );
         }
 
         if ($lmcUserOptions->getEnableChangeEmail()) {
             $application->route(
-                sprintf('%s%s', $lmcUserOptions->getBasePath(), '/change-email'),
+                sprintf('%s%s', $basePath, '/change-email'),
                 [ChangeEmailHandler::class],
                 ['GET', 'POST'],
-                'lmcuser.change_email'
+                'lmcuser.change-email'
             );
         }
 

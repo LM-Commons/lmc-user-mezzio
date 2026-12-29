@@ -235,6 +235,18 @@ $settings = [
     // 'template_map => [],
 
     /**
+     * Enable Change Password handler
+     * Defaults to false
+     */
+    // 'enable_change_password = false,
+
+    /**
+     * Enable Change Email handler
+     * Defaults to false
+     */
+    // 'enable_change_email = false,
+
+    /**
      * End of LmcUser configuration
      */
 ];
